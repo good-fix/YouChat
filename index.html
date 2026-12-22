@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<script>if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Чат</title>
 <meta name="theme-color" content="#FFFFFF">
@@ -407,7 +409,7 @@ body:has(#app.on) #sn{bottom:calc(88px + env(safe-area-inset-bottom))}
 .sh svg.spark.big{position:relative;inset:auto;width:24cqw;height:24cqw;fill:var(--onc)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
+
 <style>
 :root{--ez:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
 :root,[data-theme]{--low:color-mix(in oklab,var(--pri) 5%,var(--bg));--high:color-mix(in oklab,var(--pri) 11%,var(--bg));--ter:var(--umsg);--onter:var(--onc)}
@@ -923,7 +925,7 @@ addEventListener('click',e=>{if(e.target.closest('#send')&&($('#in').value.trim(
 let stop=false;const sb=$('#send');new MutationObserver(()=>{const n=sb.classList.contains('stop');if(stop&&!n)done();stop=n}).observe(sb,{attributes:true,attributeFilter:['class']});
 })();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js')</script>
+
 <style>
 #hi{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:28px;text-align:center;transition:opacity .5s,transform .5s var(--e2)}
 #hi.bye{opacity:0;transform:scale(1.08)}
